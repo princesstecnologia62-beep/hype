@@ -436,7 +436,7 @@ const PRODUTOS = [
 /* ======= SEU WHATSAPP (somente n\u00fameros, com DDI 55) ======= */
 const MEU_WHATS = "5581999097522";
 /* ======= SEUS VIDEOS (Instagram ou YouTube) ======= */
-const VIDEOS = [
+const VIDEOS = [ { titulo: "Hype Drink", url: "https://www.instagram.com/reel/Df4nBdlo2CX/" },
   {titulo: "Hype Drink", url: "https://www.instagram.com/reel/Df2LH7DOLmu/"},
   {titulo: "", url: "https://www.instagram.com/reel/DgLC4HBy2pK/"},
   {titulo: "", url: "https://www.instagram.com/reel/DfqVnV4h5nX/"}
