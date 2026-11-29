@@ -436,10 +436,13 @@ const PRODUTOS = [
 /* ======= SEU WHATSAPP (somente n\u00fameros, com DDI 55) ======= */
 const MEU_WHATS = "5581999097522";
 /* ======= SEUS VIDEOS (Instagram ou YouTube) ======= */
-const VIDEOS = [ { titulo: "Hype Drink", url: "https://www.instagram.com/reel/Df4nBdlo2CX/" },
-  {titulo: "Hype Drink", url: "https://www.instagram.com/reel/Df2LH7DOLmu/"},
-  {titulo: "", url: "https://www.instagram.com/reel/DgLC4HBy2pK/"},
-  {titulo: "", url: "https://www.instagram.com/reel/DfqVnV4h5nX/"}
+const VIDEOS = [
+  {titulo: "", url: "https://www.instagram.com/p/DgTBVYNSREs/"},
+  {titulo: "", url: "https://www.instagram.com/p/C147xC_uvhJ/"},
+  {titulo: "", url: "https://www.instagram.com/p/C2vNYWOubes/"},
+  {titulo: "", url: "https://www.instagram.com/p/C6CGysPOOwI/"},
+  {titulo: "", url: "https://www.instagram.com/p/C_UB1AaObxc/"},
+  {titulo: "", url: "https://www.instagram.com/p/C5vRk8iO5lc/"}
 ];
 (function(){
   const g = document.getElementById('vgrid');
@@ -452,7 +455,7 @@ const VIDEOS = [ { titulo: "Hype Drink", url: "https://www.instagram.com/reel/Df
     if(ig) src = `https://www.instagram.com/${ig[1]}/${ig[2]}/embed`;
     else if(yt){ src = `https://www.youtube-nocookie.com/embed/${yt[1]}`; cls = 'yt'; }
     if(!src) return '';
-    return `<div class="vcard"><iframe class="${cls}" src="${src}" loading="lazy" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" title="${v.titulo}"></iframe>${v.titulo?`<h3>${v.titulo}</h3>`:''}</div>`;
+    return `<div class="vcard"><iframe class="${cls}" src="${src}" loading="lazy" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" title="${v.titulo}"></iframe>${v.titulo?`<h3>${v.titulo}</h3>`:''}<div style="padding:14px 16px"><a class="btn comprar" style="display:block;text-align:center" href="https://wa.me/${MEU_WHATS}?text=${encodeURIComponent('Olá! Vi o vídeo do Hype Drink no site e quero comprar.')}" target="_blank" rel="noopener">Quero o meu Hype</a></div></div>`;
   }).join('');
 })();
 
