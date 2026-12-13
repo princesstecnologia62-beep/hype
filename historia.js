@@ -13,5 +13,8 @@ function go(){
  z.onclick=function(){z.style.display='none';};
  box.onclick=function(e){var f=e.target.closest('figure');if(!f)return;z.firstChild.src=f.querySelector('img').src;z.style.display='flex';};
 }
-if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',go);}else{go();}
+function mover(n){var v=document.getElementById('videos');var b=document.getElementById('nossa-historia');if(v&&b){v.parentNode.insertBefore(b,v.nextSibling);b.className='escuro';return;}if(n<40)setTimeout(function(){mover(n+1);},250);}
+var st2=document.createElement('style');st2.textContent='#nossa-historia.escuro{color:#f4effa}#nossa-historia.escuro h2{font-family:Anton,sans-serif;font-weight:400}#nossa-historia.escuro h2 span{color:#39ff6a}#nossa-historia.escuro .sub,#nossa-historia.escuro .nota{color:#bfb2d4}#nossa-historia.escuro figure{background:#1c0f30;border-color:#2e1d47}#nossa-historia.escuro figcaption{color:#bfb2d4}';document.head.appendChild(st2);
+function tudo(){go();mover(0);}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',tudo);}else{tudo();}
 })();
