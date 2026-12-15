@@ -464,11 +464,13 @@ const HISTORIA = [{"src": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
 (function(){
   if(!HISTORIA.length) return;
   const css=document.createElement('style');
-  css.textContent='#historia .hgrid{columns:3 280px;column-gap:18px}#historia figure{break-inside:avoid;margin:0 0 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:zoom-in}#historia figure img{display:block;width:100%;height:auto}#historia figcaption{padding:10px 14px;font-size:.9rem;color:var(--muted)}#hzoom{position:fixed;inset:0;background:rgba(10,5,18,.92);display:none;align-items:center;justify-content:center;z-index:99999;cursor:zoom-out;padding:20px}#hzoom img{max-width:100%;max-height:100%;border-radius:10px}';
+  css.textContent='#historia .hpar,#historia .htri{display:grid;gap:18px;margin:0 auto 18px}#historia .hpar{grid-template-columns:1fr 1fr;max-width:760px}#historia .htri{grid-template-columns:repeat(3,1fr)}#historia .hpar figure,#historia .htri figure{margin:0;display:flex;flex-direction:column}#historia .htri img{aspect-ratio:4/5;object-fit:cover}#historia .htri figcaption{flex:1}@media(max-width:560px){#historia .hpar,#historia .htri{gap:8px}#historia .hpar figcaption,#historia .htri figcaption{font-size:.72rem;padding:6px 8px}}#historia .hgrid{columns:3 280px;column-gap:18px}#historia figure{break-inside:avoid;margin:0 0 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:zoom-in}#historia figure img{display:block;width:100%;height:auto}#historia figcaption{padding:10px 14px;font-size:.9rem;color:var(--muted)}#hzoom{position:fixed;inset:0;background:rgba(10,5,18,.92);display:none;align-items:center;justify-content:center;z-index:99999;cursor:zoom-out;padding:20px}#hzoom img{max-width:100%;max-height:100%;border-radius:10px}';
   document.head.appendChild(css);
+  const HTOP=[0,1,2,6,10];
+  const hfig=h=>'<figure><img src="'+h.src+'" alt="'+h.leg+'" loading="lazy"><figcaption>'+h.leg+'</figcaption></figure>';
   const sec=document.createElement('section'); sec.id='historia';
-  sec.innerHTML='<div class="wrap"><h2>Nossa <span style="color:var(--brand)">hist\u00f3ria</span></h2><p class="sub">Muitos anos de corrida, triathlon e treinos, sempre juntos.</p><div class="hgrid">'+
-    HISTORIA.map(h=>'<figure><img src="'+h.src+'" alt="'+h.leg+'" loading="lazy"><figcaption>'+h.leg+'</figcaption></figure>').join('')+
+  sec.innerHTML='<div class="wrap"><h2>Nossa <span style="color:var(--brand)">hist\u00f3ria</span></h2><p class="sub">Muitos anos de corrida, triathlon e treinos, sempre juntos.</p><div class="hpar">'+[1,2].map(i=>hfig(HISTORIA[i])).join('')+'</div><div class="htri">'+[0,6,10].map(i=>hfig(HISTORIA[i])).join('')+'</div><div class="hgrid">'+
+    HISTORIA.filter((h,i)=>!HTOP.includes(i)).map(hfig).join('')+
     '</div><p style="font-size:.8rem;color:var(--muted);margin-top:8px">Resultados variam de pessoa para pessoa.</p></div>';
   const vid=document.getElementById('videos');
   vid.parentNode.insertBefore(sec, vid.nextSibling);
